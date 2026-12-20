@@ -15,6 +15,18 @@ jobs:
               exclude(group = "org.bouncycastle", module = "bcpkix-jdk15to18")
               exclude(group = "org.bouncycastle", module = "bcutil-jdk15to18")
           }
+          android {
+              packaging {
+                  resources.excludes += setOf(
+                      "META-INF/versions/**",
+                      "META-INF/DEPENDENCIES",
+                      "META-INF/LICENSE*",
+                      "META-INF/NOTICE*",
+                      "META-INF/AL2.0",
+                      "META-INF/LGPL2.1"
+                  )
+              }
+          }
           EOF
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
